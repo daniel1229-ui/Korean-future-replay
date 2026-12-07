@@ -20,14 +20,15 @@ A C++20 portfolio project for replaying Korean index futures one-minute bars. It
 signals from completed bars. `HitEngine` records entries at the next
 bar's open and evaluates outcomes at the five- and ten-minute horizons.
 
-The timing test checks a hand-calculated long entry at 1,010.
-It expects an exit at 1,017 after five minutes (+7 points) and at
-1,008 after ten minutes (−2 points). A separate case verifies that
-a missing minute prevents a fill across the gap.
+The timing test checks a hand-calculated buy entry at 1,010.
+It expects a five-minute exit at 1,017 (+7 points) and a ten-minute
+exit at 1,008 (−2 points). A separate case verifies that a missing
+minute prevents an outcome from filling across the gap.
 
-The demo uses synthetic data. Real-data replay accepts one contract's
-one-minute CSV bars with KST end labels. Raw broker logs must first
-be converted into those bars. Open prices are simulated fill proxies.
+The demo uses synthetic data. Historical user data can be replayed when
+it is converted into one contract's one-minute CSV bars with KST end
+labels. Raw broker logs must first be converted into that format.
+Open prices are simulated fill proxies, not actual executions.
 
 CSV rows must use:
 
