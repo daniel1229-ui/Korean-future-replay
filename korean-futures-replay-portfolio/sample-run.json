@@ -1,0 +1,6 @@
+{
+  "Code": "SYNTHETIC",
+  "Name": "Synthetic futures",
+  "LookbackMinutes": 5,
+  "Threshold": 0.05
+}
