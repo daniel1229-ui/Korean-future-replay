@@ -1,6 +1,6 @@
 # Korean-future-replay
 
-A C++20 portfolio project for replaying Korean index futures one-minute bars. It is organized as a deterministic offline replay engine that validates KST CSV input, applies closed-bar momentum indicators, records next-open entry proxies, and writes a structured JSON outcome journal.
+A C++20 portfolio project for replaying Korean index futures one-minute bars. It is organized as a deterministic offline replay engine that validates KST CSV input, applies closed-bar momentum indicators, and writes structured JSON journals.
 
 > This repository is a synthetic and historical-input replay demo. It does not connect to a broker or use live market data.
 
@@ -16,13 +16,18 @@ A C++20 portfolio project for replaying Korean index futures one-minute bars. It
 
 ## How the replay works
 
-1. Reads sorted `*-1m.csv` files for one instrument.
-2. Uses timestamps in Korea Standard Time (UTC+09:00).
-3. Excludes auction bars outside the regular replay window.
-4. Finalizes signals only from closed bars.
-5. Uses the following bar open as the entry-price proxy.
-6. Evaluates five- and ten-minute outcomes against eligible future opens.
-7. Stops pending outcomes across session gaps and at end of input.
+`futures_replay.cpp` connects two engines. `DualMomentum` generates
+signals from completed bars. `HitEngine` records entries at the next
+bar's open and evaluates outcomes at the five- and ten-minute horizons.
+
+The timing test checks a hand-calculated long entry at 1,010.
+It expects an exit at 1,017 after five minutes (+7 points) and at
+1,008 after ten minutes (−2 points). A separate case verifies that
+a missing minute prevents a fill across the gap.
+
+The demo uses synthetic data. Real-data replay accepts one contract's
+one-minute CSV bars with KST end labels. Raw broker logs must first
+be converted into those bars. Open prices are simulated fill proxies.
 
 CSV rows must use:
 
